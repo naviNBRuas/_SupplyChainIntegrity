@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dependency-verifier"
+version = "0.1.0"
+description = "Dependency trust and validation tooling for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "cryptography>=41.0.0",
+  "pydantic>=2.0",
+  "click>=8.1"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest"
+]
+
+[project.scripts]
+dependency-verify = "dependency_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

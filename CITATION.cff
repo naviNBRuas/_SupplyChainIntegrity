@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use SupplyChain-Integrity in your work, please cite it using the metadata below."
+title: "SupplyChain-Integrity"
+authors:
+  - name: "Navin BR"
+version: "0.2.0"
+doi: "10.0000/supplychain-integrity"
+date-released: 2026-01-05
+url: "https://example.com/supplychain-integrity"
+repository-code: "https://example.com/supplychain-integrity.git"
+license: "MIT"
+keywords:
+  - supply-chain
+  - attestation
+  - signing
+  - transparency-log
+  - sbom
+abstract: "SupplyChain-Integrity provides modular, production-ready building blocks for software supply chain assurance, including attestation, signing, transparency logging, policy enforcement, and compliance reporting."

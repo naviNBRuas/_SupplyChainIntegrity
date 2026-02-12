@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cli-unifier"
+version = "0.1.0"
+description = "Umbrella CLI for SupplyChain-Integrity modules."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest"
+]
+
+[project.scripts]
+sci = "cli_unifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

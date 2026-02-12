@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "provenance-aggregator"
+version = "0.1.0"
+description = "Provenance evidence aggregator for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=1.10",
+  "click>=8.1"
+]
+
+[project.optional-dependencies]
+test = [
+  "pytest",
+]
+
+[project.scripts]
+prov-agg = "provenance_aggregator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

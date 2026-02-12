@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secrets-config-hygiene"
+version = "0.1.0"
+description = "Secrets and config hygiene scanner for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1"
+]
+
+[project.scripts]
+secrets-scan = "secrets_config_hygiene.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

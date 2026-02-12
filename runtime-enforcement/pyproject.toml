@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "runtime-enforcement"
+version = "0.1.0"
+description = "Runtime admission controls for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=1.10",
+  "click>=8.1",
+  "policy-engine @ file://../policy-engine",
+  "fastapi>=0.95.0",
+  "uvicorn>=0.22.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-mock",
+    "httpx"
+]
+
+[project.scripts]
+runtime-enforce = "runtime_enforcement.cli:main"
+runtime-webhook = "runtime_enforcement.webhook:start"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,123 @@
+apiVersion: tekton.dev/v1beta1
+kind: Pipeline
+metadata:
+  name: supply-chain-integrity
+  labels:
+    type: supply-chain
+spec:
+  description: |
+    End-to-end Supply Chain Integrity pipeline.
+    Requires the following Tasks to be installed:
+    - git-clone
+    - build-task
+    - sbom-task
+    - sign-task
+    - attest-task
+    - transparency-task
+    - policy-task
+    - deploy-task
+
+  params:
+    - name: repo-url
+      type: string
+      description: The git repository URL to clone from.
+    - name: revision
+      type: string
+      description: The git revision to checkout (branch, tag, sha).
+      default: "main"
+
+  workspaces:
+    - name: shared-data
+      description: |
+        This workspace will receive the cloned git repo and be passed
+        to the next steps for building and signing artifacts.
+    - name: signing-secrets
+      description: Contains the private key for signing.
+
+  tasks:
+    - name: fetch-repository
+      taskRef:
+        name: git-clone
+      workspaces:
+        - name: output
+          workspace: shared-data
+      params:
+        - name: url
+          value: $(params.repo-url)
+        - name: revision
+          value: $(params.revision)
+
+    - name: build
+      taskRef:
+        name: build-task
+      runAfter:
+        - fetch-repository
+      workspaces:
+        - name: source
+          workspace: shared-data
+
+    - name: sbom
+      taskRef:
+        name: sbom-task
+      runAfter:
+        - build
+      workspaces:
+        - name: source
+          workspace: shared-data
+
+    - name: sign
+      taskRef:
+        name: sign-task
+      runAfter:
+        - sbom
+      workspaces:
+        - name: source
+          workspace: shared-data
+        - name: secrets
+          workspace: signing-secrets
+
+    - name: attest
+      taskRef:
+        name: attest-task
+      runAfter:
+        - sign
+      workspaces:
+        - name: source
+          workspace: shared-data
+        - name: secrets
+          workspace: signing-secrets
+
+    - name: transparency
+      taskRef:
+        name: transparency-task
+      runAfter:
+        - attest
+      workspaces:
+        - name: source
+          workspace: shared-data
+
+    - name: policy
+      taskRef:
+        name: policy-task
+      runAfter:
+        - transparency
+      workspaces:
+        - name: source
+          workspace: shared-data
+
+    - name: deploy
+      taskRef:
+        name: deploy-task
+      runAfter:
+        - policy
+      workspaces:
+        - name: source
+          workspace: shared-data
+
+  finally:
+    - name: notify-status
+      taskRef:
+        name: send-notification # Assumes a notification task exists
+      params:
+        - name: status
+          value: "$(tasks.status)"

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reproducible-builds"
+version = "0.1.0"
+description = "Deterministic build pipeline helpers for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1"
+]
+
+[project.scripts]
+repro-builds = "reproducible_builds.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "policy-engine"
+version = "0.1.0"
+description = "Policy evaluation for SupplyChain-Integrity." 
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=1.10",
+  "click>=8.1"
+]
+
+[project.scripts]
+policy-eval = "policy_engine.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

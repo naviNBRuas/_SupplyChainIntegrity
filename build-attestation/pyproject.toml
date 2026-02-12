@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "build-attestation"
+version = "0.1.0"
+description = "Cryptographic build provenance tooling for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "cryptography>=41.0.0",
+  "pydantic>=1.10",
+  "click>=8.1"
+]
+
+[project.scripts]
+build-attest = "build_attestation.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

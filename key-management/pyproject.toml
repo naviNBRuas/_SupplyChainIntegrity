@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "key-management"
+version = "0.1.0"
+description = "Key management and rotation utilities for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "cryptography>=41.0.0",
+  "click>=8.1",
+  "pydantic>=1.10"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "pytest-cov"
+]
+
+[project.scripts]
+key-mgr = "key_management.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cas-store"
+version = "0.1.0"
+description = "Content-addressable storage for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1"
+]
+
+[project.scripts]
+cas-store = "cas_store.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "transparency-log"
+version = "0.1.0"
+description = "Append-only Merkle-based transparency log for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1",
+  "pydantic>=1.10"
+]
+
+[project.scripts]
+transparency-log = "transparency_log.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

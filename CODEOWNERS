@@ -1,0 +1,7 @@
+# Default owners for the repository
+# Default ownership
+* @navinBRuas
+
+# Add per-path overrides below if needed
+# docs/* @navinBRuas
+# submodule-name/* @owner1 @owner2

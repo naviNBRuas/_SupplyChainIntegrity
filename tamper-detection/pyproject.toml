@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tamper-detection"
+version = "0.1.0"
+description = "Post-build tamper detection tooling for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1"
+]
+
+[project.scripts]
+tamper-check = "tamper_detection.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

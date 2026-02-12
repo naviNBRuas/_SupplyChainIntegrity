@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "binary-transparency"
+version = "0.1.0"
+description = "Binary transparency ledger for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "click>=8.1",
+  "transparency-log @ file://../transparency-log"
+]
+
+[project.scripts]
+bin-transparency = "binary_transparency.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

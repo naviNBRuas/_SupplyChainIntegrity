@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vuln-feed-integration"
+version = "0.1.0"
+description = "Vulnerability/advisory feed ingestion and matching for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=1.10",
+  "click>=8.1",
+  "packaging>=23.0",
+  "requests>=2.28"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-mock"
+]
+
+[project.scripts]
+vuln-scan = "vuln_feed_integration.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

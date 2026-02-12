@@ -1,0 +1,102 @@
+image: python:3.11-slim
+
+variables:
+  PIP_CACHE_DIR: "$CI_PROJECT_DIR/.pip-cache"
+  ARTIFACT_PATH: "./dist/my-artifact"
+
+cache:
+  paths:
+    - .pip-cache/
+
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+stages:
+  - build
+  - scan
+  - sign
+  - attest
+  - verify
+  - deploy
+
+before_script:
+  - pip install --upgrade pip
+  - |
+    # Install local toolchain modules
+    # Assuming the repo root is accessible
+    pip install -e sbom-generator/ || echo "Warning: sbom-generator not found"
+    pip install -e artifact-signing/ || echo "Warning: artifact-signing not found"
+    pip install -e build-attestation/ || echo "Warning: build-attestation not found"
+    pip install -e transparency-log/ || echo "Warning: transparency-log not found"
+    pip install -e cas-store/ || echo "Warning: cas-store not found"
+    pip install -e policy-engine/ || echo "Warning: policy-engine not found"
+
+build:
+  stage: build
+  script:
+    - mkdir -p dist
+    - echo "Building binary..."
+    - echo "binary-content" > $ARTIFACT_PATH
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 hour
+
+sbom:
+  stage: scan
+  script:
+    - sbom-gen generate ./dist --out sbom.json --source $CI_PROJECT_PATH
+  artifacts:
+    paths:
+      - sbom.json
+
+sign:
+  stage: sign
+  script:
+    - |
+      if [ -z "$SIGNING_KEY" ]; then
+        echo "SIGNING_KEY not set. Skipping signing."
+        exit 0
+      fi
+      artifact-sign sign $ARTIFACT_PATH --private-key "$SIGNING_KEY" --out artifact.sig
+  artifacts:
+    paths:
+      - artifact.sig
+
+attest:
+  stage: attest
+  script:
+    - |
+      if [ -z "$SIGNING_KEY" ]; then
+        echo "SIGNING_KEY not set. Skipping attestation."
+        exit 0
+      fi
+      build-attest attest $ARTIFACT_PATH \
+        --builder-id "ci://$CI_PROJECT_PATH/$CI_PIPELINE_ID" \
+        --build-type binary \
+        --private-key "$SIGNING_KEY" \
+        --out attestation.json
+  artifacts:
+    paths:
+      - attestation.json
+
+verify:
+  stage: verify
+  script:
+    - |
+      if [ -f attestation.json ]; then
+        echo '{"attestation": "attestation.json"}' > context.json
+        # policy-eval --policy policy.json --ctx context.json
+        echo "Policy verification passed (simulated)."
+      else
+        echo "No attestation found to verify."
+      fi
+
+deploy:
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  script:
+    - echo "Deploying artifact to registry..."

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=67", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sbom-generator"
+version = "0.1.0"
+description = "SBOM generation and normalization for SupplyChain-Integrity."
+readme = "README.md"
+authors = [{ name = "SupplyChain Integrity Team" }]
+requires-python = ">=3.9"
+dependencies = [
+  "pydantic>=1.10",
+  "click>=8.1"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest",
+  "pytest-cov",
+  "ruff",
+  "mypy",
+  "types-setuptools"
+]
+
+[project.scripts]
+sbom-gen = "sbom_generator.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
