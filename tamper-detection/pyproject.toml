@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "tamper-detection"
-version = "0.1.0"
+version = "1.0.0"
 description = "Post-build tamper detection tooling for SupplyChain-Integrity."
 readme = "README.md"
+license = {text = "MIT"}
 authors = [{ name = "SupplyChain Integrity Team" }]
 requires-python = ">=3.9"
 dependencies = [

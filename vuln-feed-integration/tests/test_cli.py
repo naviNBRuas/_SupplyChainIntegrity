@@ -45,7 +45,7 @@ def test_scan_command(runner, tmp_path):
     # Create valid JSON for our MockSBOM
     sbom_data = {
         "components": [
-            {"name": "test-pkg", "version": "1.0.0"}
+            {"name": "test-pkg", "version": "1.0.0", "path": "/app/test-pkg", "sha256": "0" * 64}
         ]
     }
     sbom_file.write_text(json.dumps(sbom_data))

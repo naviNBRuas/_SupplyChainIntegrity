@@ -1,0 +1,96 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test-python:
+    name: test (${{ matrix.package }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        package:
+          - artifact-signing
+          - audit-reporting
+          - binary-transparency
+          - build-attestation
+          - cas-store
+          - cli-unifier
+          - dependency-verifier
+          - inventory-tracking
+          - key-management
+          - policy-engine
+          - provenance-aggregator
+          - reproducible-builds
+          - risk-scoring
+          - runtime-enforcement
+          - sbom-generator
+          - secrets-config-hygiene
+          - tamper-detection
+          - transparency-log
+          - vuln-feed-integration
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install package
+        working-directory: ${{ matrix.package }}
+        run: pip install -e ".[dev]" pytest
+      - name: Run tests
+        working-directory: ${{ matrix.package }}
+        run: python -m pytest tests -v
+      - name: Build distribution
+        working-directory: ${{ matrix.package }}
+        run: |
+          pip install build
+          python -m build
+
+  test-sdk-go:
+    name: test (sdk-bindings/go)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.24"
+      - working-directory: sdk-bindings/go
+        run: go build ./... && go test ./... -v
+
+  test-sdk-js:
+    name: test (sdk-bindings/js)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - working-directory: sdk-bindings/js
+        run: npm install && npm test
+
+  test-secure-build-runners:
+    name: test (secure-build-runners)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: secure-build-runners
+        run: make build test
+
+  validate-examples-pipelines:
+    name: validate (examples-pipelines)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate YAML syntax
+        working-directory: examples-pipelines
+        run: |
+          python3 -c "
+          import yaml
+          for f in ['github-actions.yml', 'gitlab-ci.yml', 'tekton-pipeline.yaml']:
+              yaml.safe_load(open(f))
+              print(f, 'OK')
+          "

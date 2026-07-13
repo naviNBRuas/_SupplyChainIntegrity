@@ -4,14 +4,15 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "audit-reporting"
-version = "0.1.0"
+version = "1.0.0"
 description = "Audit and reporting utilities for SupplyChain-Integrity."
 readme = "README.md"
+license = {text = "MIT"}
 authors = [{ name = "SupplyChain Integrity Team" }]
 requires-python = ">=3.9"
 dependencies = [
   "click>=8.1",
-  "provenance-aggregator @ file://../provenance-aggregator"
+  "provenance-aggregator @ file:../provenance-aggregator"
 ]
 
 [project.scripts]

@@ -41,8 +41,8 @@ def test_scan_sbom_exact_match():
     
     # Setup SBOM
     sbom = SBOM(components=[
-        Component(name="requests", version="2.28.0"),
-        Component(name="flask", version="1.0.0")
+        Component(name="requests", version="2.28.0", path="/app/requests", sha256="0" * 64),
+        Component(name="flask", version="1.0.0", path="/app/flask", sha256="0" * 64)
     ])
     
     results = scan_sbom(sbom, [adv])
@@ -62,7 +62,7 @@ def test_scan_sbom_no_match():
     
     # Version mismatch
     sbom = SBOM(components=[
-        Component(name="requests", version="2.29.0")
+        Component(name="requests", version="2.29.0", path="/app/requests", sha256="0" * 64)
     ])
     
     results = scan_sbom(sbom, [adv])
@@ -77,7 +77,7 @@ def test_scan_sbom_wildcard():
     )
     
     sbom = SBOM(components=[
-        Component(name="log4j", version="2.0.0")
+        Component(name="log4j", version="2.0.0", path="/app/log4j", sha256="0" * 64)
     ])
     
     results = scan_sbom(sbom, [adv])
@@ -92,7 +92,7 @@ def test_scan_sbom_invalid_version():
     
     # Component has invalid version
     sbom = SBOM(components=[
-        Component(name="weird-lib", version="not-a-version")
+        Component(name="weird-lib", version="not-a-version", path="/app/weird-lib", sha256="0" * 64)
     ])
     
     # Should log warning but not crash

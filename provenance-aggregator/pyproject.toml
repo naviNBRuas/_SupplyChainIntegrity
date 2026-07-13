@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "provenance-aggregator"
-version = "0.1.0"
+version = "1.0.0"
 description = "Provenance evidence aggregator for SupplyChain-Integrity."
 readme = "README.md"
+license = {text = "MIT"}
 authors = [{ name = "SupplyChain Integrity Team" }]
 requires-python = ">=3.9"
 dependencies = [

@@ -4,15 +4,16 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "runtime-enforcement"
-version = "0.1.0"
+version = "1.0.0"
 description = "Runtime admission controls for SupplyChain-Integrity."
 readme = "README.md"
+license = {text = "MIT"}
 authors = [{ name = "SupplyChain Integrity Team" }]
 requires-python = ">=3.9"
 dependencies = [
   "pydantic>=1.10",
   "click>=8.1",
-  "policy-engine @ file://../policy-engine",
+  "policy-engine @ file:../policy-engine",
   "fastapi>=0.95.0",
   "uvicorn>=0.22.0",
 ]

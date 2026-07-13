@@ -56,7 +56,10 @@ class Inventory(InventoryBase, table=True):
 
 class StockMovement(StockMovementBase, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
-    
+    product_id: int = Field(foreign_key="product.id")
+    from_location_id: Optional[int] = Field(default=None, foreign_key="location.id")
+    to_location_id: Optional[int] = Field(default=None, foreign_key="location.id")
+
     product: Product = Relationship(back_populates="movements")
     from_location: Optional[Location] = Relationship(
         sa_relationship_kwargs={"foreign_keys": "StockMovement.from_location_id"}
