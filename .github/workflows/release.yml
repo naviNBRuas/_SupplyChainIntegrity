@@ -41,7 +41,7 @@ jobs:
         if: steps.tag.outputs.package != 'sdk-bindings' && steps.tag.outputs.package != 'secure-build-runners' && steps.tag.outputs.package != 'examples-pipelines' && steps.tag.outputs.package != 'supply-chain-analytics'
         working-directory: ${{ steps.tag.outputs.package }}
         run: |
-          pip install -e ".[dev]" pytest build
+          pip install -e ".[dev]" pytest pytest-cov build
           python -m pytest tests -v
           python -m build
           echo "has_assets=true" >> "$GITHUB_OUTPUT"
